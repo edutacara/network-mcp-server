@@ -1,0 +1,17 @@
+# Backups written by the backup tool
+backups/
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

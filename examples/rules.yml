@@ -1,0 +1,21 @@
+---
+rules:
+  - id: ntp-primary
+    description: Primary NTP server (10.0.0.10) must be configured
+    platform: cisco_ios
+    must_match: '^ntp server 10\.0\.0\.10'
+
+  - id: no-telnet
+    description: Telnet must not be enabled on VTY lines
+    platform: cisco_ios
+    must_not_match: 'transport input .*telnet'
+
+  - id: ssh-v2-only
+    description: SSH version 2 must be enforced
+    platform: cisco_ios
+    must_match: '^ip ssh version 2'
+
+  - id: junos-ntp-primary
+    description: Primary NTP server (10.0.0.10) must be configured
+    platform: juniper_junos
+    must_match: '^set system ntp server 10\.0\.0\.10'

@@ -1,0 +1,11 @@
+---
+devices:
+  - name: rtr-core-01
+    host: 192.0.2.11
+    platform: cisco_ios
+  - name: rtr-core-02
+    host: 192.0.2.12
+    platform: cisco_ios
+  - name: mx-edge-01
+    host: 192.0.2.31
+    platform: juniper_junos

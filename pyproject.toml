@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-mcp-server"
+version = "0.1.0"
+description = "MCP server exposing network operations (inventory, config backups, compliance audits) to AI assistants"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Eduardo Tacara", email = "edu.tacara@hotmail.com" }]
+dependencies = [
+    "mcp>=1.10",
+    # Domain logic lives in the sibling project:
+    # pip install -e ../python-netops-tools  (or from its git URL)
+    "netops-tools>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+network-mcp = "network_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
